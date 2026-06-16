@@ -43,3 +43,30 @@ elif role == "Owner":
 
     if st.button("💰 Owner Dashboard"):
         st.switch_page("pages/16_Owner_Dashboard.py")
+
+role = st.session_state.get("role")
+if role == "Host":
+
+    st.subheader(
+        "🏢 Host Portal"
+    )
+
+    st.page_link(
+        "pages/16_Host_Dashboard.py",
+        label="Host Dashboard"
+    )
+
+    st.page_link(
+        "pages/18_User_Management.py",
+        label="User Management"
+    )
+
+st.divider()
+
+if st.button("🚪 Logout"):
+
+    st.session_state.clear()
+
+    st.switch_page(
+        "pages/1_Login.py"
+    )

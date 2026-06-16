@@ -1,41 +1,56 @@
-from utils.auth import require_role
-
-require_role(["Employee"])
-
 import streamlit as st
+import pandas as pd
 
-st.title("🗺 Route Optimizer")
+st.title("🗺 Smart Route Optimizer")
 
-products = st.multiselect(
-    "Select Products To Pick",
-    [
-        "Laptop",
-        "Keyboard",
-        "Mouse",
-        "Monitor",
-        "Headphones"
-    ]
+products = pd.read_csv("products.csv")
+
+selected = st.multiselect(
+    "Select Products",
+    products["Product"]
 )
 
 if st.button("Generate Route"):
 
+    route = []
+
+    for product in selected:
+
+        row = products[
+            products["Product"] == product
+        ].iloc[0]
+
+        route.append(
+            (product,row["Bin"])
+        )
+
+    route = sorted(route,key=lambda x:x[1])
+
     st.success("Optimized Route Generated")
 
-    st.markdown("""
-    ### Picking Route
+    st.markdown("### 🚶 Route")
 
-    🚶 Start Entrance
+    st.write("ENTRY GATE")
 
-    ➜ A1 (Laptop)
+    total_steps = 0
 
-    ➜ A2 (Keyboard)
+    for i,item in enumerate(route):
 
-    ➜ A3 (Mouse)
+        st.write(
+            f"{i+1}. {item[0]} → 📍 {item[1]}"
+        )
 
-    ➜ B1 (Monitor)
+        total_steps += 1
 
-    ➜ Packing Station
+    st.write("📦 PACKING STATION")
+    st.write("🚚 EXIT GATE")
 
-    """)
-from utils.theme import apply_theme
-apply_theme()
+    st.metric(
+        "Estimated Stops",
+        total_steps
+    )
+
+    st.metric(
+        "Estimated Time",
+        f"{total_steps*2} mins"
+    )

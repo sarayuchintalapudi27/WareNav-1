@@ -37,55 +37,20 @@ Inventory Management System
 
 st.write("")
 
-col1,col2,col3,col4 = st.columns(4)
+st.markdown("""
+### 🏭 Welcome to WareNav
 
-with col1:
-    st.markdown("""
-    <div style="
-    background:#1E293B;
-    padding:20px;
-    border-radius:15px;
-    text-align:center;">
-    <h4 style="color:white;">Inventory Accuracy</h4>
-    <h2 style="color:#06B6D4;">95%</h2>
-    </div>
-    """, unsafe_allow_html=True)
+WareNav is a smart warehouse navigation system designed to help employees:
 
-with col2:
-    st.markdown("""
-    <div style="
-    background:#1E293B;
-    padding:20px;
-    border-radius:15px;
-    text-align:center;">
-    <h4 style="color:white;">Search Time</h4>
-    <h2 style="color:#06B6D4;">-70%</h2>
-    </div>
-    """, unsafe_allow_html=True)
+- 🔍 Find products instantly
+- 📷 Scan QR codes for verification
+- 🗺 Navigate through warehouse racks
+- 📦 Track inventory movement
+- 🤖 Receive AI-powered storage suggestions
+- 📊 Help managers monitor operations
 
-with col3:
-    st.markdown("""
-    <div style="
-    background:#1E293B;
-    padding:20px;
-    border-radius:15px;
-    text-align:center;">
-    <h4 style="color:white;">Errors</h4>
-    <h2 style="color:#06B6D4;">-50%</h2>
-    </div>
-    """, unsafe_allow_html=True)
-
-with col4:
-    st.markdown("""
-    <div style="
-    background:#1E293B;
-    padding:20px;
-    border-radius:15px;
-    text-align:center;">
-    <h4 style="color:white;">Productivity</h4>
-    <h2 style="color:#06B6D4;">+30%</h2>
-    </div>
-    """, unsafe_allow_html=True)
+Use the menu on the left to access modules.
+""")
 
 st.markdown("### 🚀 Core Features")
 

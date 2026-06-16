@@ -1,48 +1,55 @@
 from utils.auth import require_role
-
 require_role(["Employee"])
+
+from utils.theme import apply_theme
+apply_theme()
 
 import streamlit as st
 
 st.title("👷 Employee Dashboard")
 
-st.metric(
-    "Tasks Completed Today",
-    "14"
+employee_name = st.session_state.get(
+    "username",
+    "Employee"
 )
 
-st.metric(
-    "Accuracy",
-    "98%"
+st.success(
+    f"Welcome, {employee_name}"
 )
 
-st.metric(
-    "Products Picked",
-    "256"
-)
+c1,c2,c3 = st.columns(3)
+
+c1.metric("Assigned Orders", 8)
+c2.metric("Completed", 5)
+c3.metric("Pending", 3)
 
 st.divider()
 
-st.subheader("Today's Tasks")
+st.subheader("⚡ Quick Actions")
 
-tasks = [
-    "Pick Laptop from A1",
-    "Pick Mouse from A3",
-    "Pick Monitor from B1",
-    "Verify QR Code at Rack C2"
-]
+col1,col2 = st.columns(2)
 
-for task in tasks:
-    st.checkbox(task)
+with col1:
+    if st.button("📷 Scan QR Code"):
+        st.switch_page("pages/4_QR_Scanner.py")
+
+    if st.button("🔍 Product Search"):
+        st.switch_page("pages/3_Product_Search.py")
+
+with col2:
+    if st.button("🗺 Route Optimizer"):
+        st.switch_page("pages/6_Route_Optimizer.py")
+
+    if st.button("📍 Product Tracking"):
+        st.switch_page("pages/13_Product_Tracking.py")
 
 st.divider()
+
+st.subheader("📝 Shift Notes")
 
 note = st.text_area(
-    "Shift Handover Notes"
+    "Leave notes for next shift"
 )
 
-if st.button("Submit Notes"):
-    st.success("Notes Saved")
-    
-from utils.theme import apply_theme
-apply_theme()
+if st.button("Save Note"):
+    st.success("Shift note saved")

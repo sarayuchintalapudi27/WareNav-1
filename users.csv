@@ -1,4 +1,10 @@
-Name,Role
-Admin,Manager
-Employee1,Employee
-Employee2,Employee
+Username,Password,Role,Warehouse
+admin,admin123,Host,WareNav
+manager1,manager123,Manager,Dakshin Automotive Parts Warehouse
+employee1,employee123,Employee,Dakshin Automotive Parts Warehouse
+employee2,employee123,Employee,Dakshin Automotive Parts Warehouse
+employee3,employee123,Employee,Dakshin Automotive Parts Warehouse
+sarayu,sarayu1234,Employee,hyd
+man1,sarayu1234,Manager,hyd
+guna,guna1234,Employee,hyd
+man123,sarayu1234,Manager,jhwadg

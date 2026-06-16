@@ -1,19 +1,25 @@
 import streamlit as st
 
-def require_login():
+def require_role(roles):
 
-    if "user" not in st.session_state:
+    if not st.session_state.get(
+        "logged_in"
+    ):
 
-        st.warning("Please Login First")
+        st.error(
+            "Please login first"
+        )
+
         st.stop()
 
+    role = st.session_state.get(
+        "role"
+    )
 
-def require_role(allowed_roles):
+    if role not in roles:
 
-    require_login()
-
-    if st.session_state["role"] not in allowed_roles:
-
-        st.error("Access Denied")
+        st.error(
+            "Access Denied"
+        )
 
         st.stop()

@@ -29,17 +29,48 @@ warehouse = st.selectbox(
     ]
 )
 
+st.subheader("➕ Add New Product")
+
+sku = st.text_input("SKU")
+
+product = st.text_input("Product Name")
+
+category = st.text_input("Category")
+
+qty = st.number_input(
+    "Quantity",
+    min_value=0
+)
+
+bin_loc = st.text_input("Bin Location")
+
+warehouse = st.text_input(
+    "Warehouse Name"
+)
+
 if st.button("Add Product"):
 
-    new_row = pd.DataFrame(
-        [[sku, product, bin_loc, qty, warehouse]],
-        columns=df.columns
+    new_row = pd.DataFrame([{
+        "SKU": sku,
+        "Product": product,
+        "Category": category,
+        "Quantity": qty,
+        "Bin": bin_loc,
+        "Warehouse": warehouse
+    }])
+
+    df = pd.concat(
+        [df,new_row],
+        ignore_index=True
     )
 
-    df = pd.concat([df, new_row])
+    df.to_csv(
+        "products.csv",
+        index=False
+    )
 
-    df.to_csv("products.csv", index=False)
+    st.success(
+        "✅ Product Added Successfully"
+    )
 
-    st.success("Product Added Successfully")
-from utils.theme import apply_theme
-apply_theme()
+    st.rerun()

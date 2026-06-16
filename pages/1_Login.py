@@ -1,40 +1,53 @@
-
 import streamlit as st
 import pandas as pd
 
-st.title("🔐 Employee Login")
-
-name = st.text_input(
-    "Enter Name"
+st.set_page_config(
+    page_title="WareNav Login",
+    page_icon="📦"
 )
 
-warehouse = st.selectbox(
-    "Select Warehouse",
-    [
-        "Hyderabad Warehouse",
-        "Mumbai Warehouse",
-        "Delhi Warehouse"
-    ]
+st.title("📦 WareNav")
+
+st.subheader(
+    "The Shortest Path To Every Product"
 )
 
-role = st.selectbox(
-    "Select Role",
-    [
-        "Owner",
-        "Manager",
-        "Employee"
-    ]
+username = st.text_input("Username")
+
+password = st.text_input(
+    "Password",
+    type="password"
 )
 
 if st.button("Login"):
 
-    st.session_state["user"] = name
-    st.session_state["warehouse"] = warehouse
-    st.session_state["role"] = role
+    users = pd.read_csv("users.csv")
 
-    st.success(
-        "Login Successful"
-    )
+    user = users[
+        (users["Username"] == username)
+        &
+        (users["Password"] == password)
+    ]
 
-from utils.theme import apply_theme
-apply_theme()
+    if len(user):
+
+        row = user.iloc[0]
+
+        st.session_state["logged_in"] = True
+        st.session_state["username"] = row["Username"]
+        st.session_state["role"] = row["Role"]
+        st.session_state["warehouse"] = row["Warehouse"]
+
+        st.success("Login Successful")
+
+        st.switch_page("pages/2_Home.py")
+
+    else:
+
+        st.error(
+            "Invalid Username or Password"
+        )
+
+st.info(
+    "Need access? Contact your warehouse manager."
+)
