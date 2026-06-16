@@ -14,53 +14,60 @@ st.dataframe(df, use_container_width=True)
 
 st.divider()
 
-st.subheader("➕ Add New Product")
-
-sku = st.text_input("SKU")
-product = st.text_input("Product Name")
-bin_loc = st.text_input("Bin Location")
-qty = st.number_input("Quantity", 0, 10000)
-warehouse = st.selectbox(
-    "Warehouse",
-    [
-        "Hyderabad Warehouse",
-        "Mumbai Warehouse",
-        "Delhi Warehouse"
-    ]
-)
 
 st.subheader("➕ Add New Product")
 
-sku = st.text_input("SKU")
+with st.form("add_product_form"):
 
-product = st.text_input("Product Name")
+    sku = st.text_input(
+        "SKU",
+        key="new_sku"
+    )
 
-category = st.text_input("Category")
+    product = st.text_input(
+        "Product Name",
+        key="new_product"
+    )
 
-qty = st.number_input(
-    "Quantity",
-    min_value=0
-)
+    category = st.text_input(
+        "Category",
+        key="new_category"
+    )
 
-bin_loc = st.text_input("Bin Location")
+    quantity = st.number_input(
+        "Quantity",
+        min_value=0,
+        key="new_qty"
+    )
 
-warehouse = st.text_input(
-    "Warehouse Name"
-)
+    bin_loc = st.text_input(
+        "Bin",
+        key="new_bin"
+    )
 
-if st.button("Add Product"):
+    warehouse = st.text_input(
+        "Warehouse",
+        value="Dakshin Automotive Parts Warehouse",
+        key="new_warehouse"
+    )
+
+    submitted = st.form_submit_button(
+        "Add Product"
+    )
+
+if submitted:
 
     new_row = pd.DataFrame([{
         "SKU": sku,
         "Product": product,
         "Category": category,
-        "Quantity": qty,
+        "Quantity": quantity,
         "Bin": bin_loc,
         "Warehouse": warehouse
     }])
 
     df = pd.concat(
-        [df,new_row],
+        [df, new_row],
         ignore_index=True
     )
 
@@ -69,8 +76,5 @@ if st.button("Add Product"):
         index=False
     )
 
-    st.success(
-        "✅ Product Added Successfully"
-    )
-
+    st.success("✅ Product Added Successfully")
     st.rerun()
