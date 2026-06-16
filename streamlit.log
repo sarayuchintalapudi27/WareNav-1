@@ -1,0 +1,19 @@
+2026-06-16 12:51:49.823 No ASGI app assignments found in /workspaces/WareNav-1/app.py
+2026-06-16 12:51:49.913 Filtered 58 packages down to 1 candidates for component scanning
+2026-06-16 12:51:49.913 Scanning 1 candidate packages for component manifests using 1 worker threads
+2026-06-16 12:51:49.947 Found 0 component manifests total
+2026-06-16 12:51:49.948 No asset roots to watch
+2026-06-16 12:51:49.948 File watching not started
+2026-06-16 12:51:49.948 Starting new event loop for server
+2026-06-16 12:51:49.948 Starting server...
+2026-06-16 12:51:50.373 Starting uvicorn server on 0.0.0.0:8501
+2026-06-16 12:51:50.394 Runtime state: RuntimeState.INITIAL -> RuntimeState.NO_SESSIONS_CONNECTED
+2026-06-16 12:51:50.395 Uvicorn server started on 0.0.0.0:8501
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://localhost:8501
+
+2026-06-16 12:51:50.401 Setting up signal handler
+2026-06-16 12:52:18.477 Change detected: /workspaces/WareNav-1/.streamlit/config.toml
+2026-06-16 12:52:18.482 An update to the [server] config option section was detected. To have these changes be reflected, please restart streamlit.
